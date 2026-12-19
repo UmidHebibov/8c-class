@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8C — Dərs Saatları</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #050a14;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .schedule-card {
+      background: #0a1428;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 16px;
+      padding: 32px;
+      border: 1.5px solid #00d9ff;
+      box-shadow: 0 0 25px rgba(0, 217, 255, 0.25),
+                  inset 0 0 15px rgba(0, 217, 255, 0.08);
+    }
+
+    .schedule-title {
+      text-align: center;
+      color: #00e5ff;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.7),
+                   0 0 24px rgba(0, 150, 255, 0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 217, 255, 0.4);
+    }
+
+    thead th {
+      background-color: rgba(0, 180, 255, 0.18);
+      color: #00f0ff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 16px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+    }
+
+    tbody td {
+      color: #e0f7ff;
+      font-size: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      border: 1px solid rgba(0, 217, 255, 0.2);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: rgba(0, 150, 255, 0.07);
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: rgba(10, 20, 40, 0.6);
+    }
+
+    tbody tr:hover {
+      background-color: rgba(0, 217, 255, 0.15);
+      transition: background-color 0.2s ease;
+    }
+
+    .end-cell {
+      font-weight: 700;
+      color: #00e5ff;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 25px;
+      border: 1px solid #00d9ff;
+      border-radius: 6px;
+      color: #e0f7ff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .back:hover {
+      background: #00d9ff;
+      color: #050a14;
+      box-shadow: 0 0 25px rgba(0, 217, 255, 0.5);
+      transform: translateY(-3px);
+    }
+
+    @media(max-width: 600px) {
+      .schedule-card {
+        padding: 18px 10px;
+      }
+
+      .schedule-title {
+        font-size: 21px;
+      }
+
+      thead th, tbody td {
+        font-size: 12px;
+        padding: 12px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="schedule-card">
+    <h1 class="schedule-title">8C — DƏRS SAATLARI</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dərs</th>
+          <th>Başlama</th>
+          <th>Bitiş</th>
+          <th>Tənəffüs</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>1-ci</td>
+          <td>08:00</td>
+          <td>08:45</td>
+          <td>5 dəq</td>
+        </tr>
+        <tr>
+          <td>2-ci</td>
+          <td>08:50</td>
+          <td>09:35</td>
+          <td>5 dəq</td>
+        </tr>
+        <tr>
+          <td>3-cü</td>
+          <td>09:40</td>
+          <td>10:25</td>
+          <td>10 dəq</td>
+        </tr>
+        <tr>
+          <td>4-cü</td>
+          <td>10:35</td>
+          <td>11:20</td>
+          <td>5 dəq</td>
+        </tr>
+        <tr>
+          <td>5-ci</td>
+          <td>11:25</td>
+          <td>12:10</td>
+          <td>5 dəq</td>
+        </tr>
+        <tr>
+          <td>6-cı</td>
+          <td>12:15</td>
+          <td>13:00</td>
+          <td>10 dəq</td>
+        </tr>
+        <tr>
+          <td>7-ci</td>
+          <td>13:10</td>
+          <td>13:55</td>
+          <td class="end-cell">Bitiş</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <a href="index.html" class="back">← ANA SƏHİFƏ</a>
+
+</body>
+</html>

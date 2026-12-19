@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8C | Müəllimlər</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #07090f;
+    color: white;
+    padding: 45px 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(35px, 7vw, 60px);
+    margin-bottom: 12px;
+}
+
+h1 span {
+    color: #568cff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8293b4;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.teachers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+.teacher-card {
+    background: #101827;
+    border: 1px solid #263653;
+    border-radius: 10px;
+    padding: 20px;
+    transition: .3s ease;
+}
+
+.teacher-card:hover {
+    border-color: #568cff;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #568cff22;
+}
+
+.subject {
+    color: #568cff;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.name {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.group {
+    color: #8293b4;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.missing {
+    color: #ff9c70;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0;
+    padding: 14px 25px;
+    border: 1px solid #568cff;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #568cff;
+    box-shadow: 0 0 25px #568cff66;
+    transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>MÜƏLLİM<span>LƏR.</span></h1>
+    <p class="subtitle">WE ARE 8C — OUR TEACHERS</p>
+
+    <div class="teachers">
+
+        <div class="teacher-card">
+            <div class="subject">Azərbaycan dili</div>
+            <div class="name">Lamiyə Mehdiyeva</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Ədəbiyyat</div>
+            <div class="name">Lamiyə Mehdiyeva</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Riyaziyyat</div>
+            <div class="name">Nəzakət Əbdürrəhimova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">İngilis dili</div>
+            <div class="group">1-ci qrup</div>
+            <div class="name">Zülfiyyə Bayramova</div>
+            <div class="group">2-ci qrup</div>
+            <div class="name">Xumar Nadirova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Rus dili</div>
+            <div class="group">1-ci qrup</div>
+            <div class="name">Aidə Xəlilova</div>
+            <div class="group">2-ci qrup</div>
+            <div class="name">Güldəstə Xəlilova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">İnformatika</div>
+            <div class="group">1-ci qrup</div>
+            <div class="name">Aygün Mövlayeva</div>
+            <div class="group">2-ci qrup</div>
+            <div class="name">Nurlanə Talıbova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Azərbaycan tarixi</div>
+            <div class="name">Arzu Məmmədova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Ümumi tarix</div>
+            <div class="name">Arzu Məmmədova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Fizika</div>
+            <div class="name">Türkan</div>
+            <div class="missing">Sistemdə yoxdur</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Kimya</div>
+            <div class="name">Aytən Babaşova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Coğrafiya</div>
+            <div class="name">Röyal Kərimov</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Biologiya</div>
+            <div class="name">Vəfa Qaraşova</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Texnologiya</div>
+            <div class="name">Aygün Tağıyeva</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Fiziki tərbiyə</div>
+            <div class="name">Əskər Sadıqov</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Təsviri incəsənət</div>
+            <div class="name">Zərnişan</div>
+            <div class="missing">Sistemdə yoxdur</div>
+        </div>
+
+        <div class="teacher-card">
+            <div class="subject">Musiqi</div>
+            <div class="name">Şəhla Əliyeva</div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back">← ANA SƏHİFƏ</a>
+
+</div>
+
+</body>
+</html>

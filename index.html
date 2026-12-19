@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE ARE 8C.</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #07090f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.background {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: #1749a8;
+    filter: blur(180px);
+    opacity: .22;
+    border-radius: 50%;
+    animation: glow 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    text-align: center;
+    animation: appear 1.5s ease forwards;
+}
+
+.small {
+    font-size: 12px;
+    letter-spacing: 8px;
+    color: #8293b4;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(65px, 13vw, 160px);
+    font-weight: 900;
+    letter-spacing: -8px;
+    line-height: 1;
+}
+
+h1 span {
+    color: #568cff;
+    text-shadow: 0 0 50px #2563eb66;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    background: #568cff;
+    margin: 35px auto;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.schedule-btn {
+    display: inline-block;
+    padding: 15px 22px;
+    border: 1px solid #568cff;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s ease;
+}
+
+.schedule-btn:hover {
+    background: #568cff;
+    box-shadow: 0 0 30px #568cff66;
+    transform: translateY(-4px);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from { transform: scale(.8); }
+    to { transform: scale(1.3); }
+}
+
+@media(max-width:600px) {
+    h1 { letter-spacing: -4px; }
+    .small { letter-spacing: 5px; }
+    .buttons { gap: 9px; }
+    .schedule-btn {
+        padding: 13px 15px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<main class="content">
+
+    <div class="small">ONE CLASS. ONE IDENTITY.</div>
+
+    <h1>
+        WE ARE<br>
+        <span>8C.</span>
+    </h1>
+
+    <div class="line"></div>
+
+    <div class="buttons">
+        <a href="dersler.html" class="schedule-btn">DƏRS CƏDVƏLİ ↗</a>
+        <a href="hours.html" class="schedule-btn">DƏRS SAATLARI ↗</a>
+        <a href="teachers.html" class="schedule-btn">MÜƏLLİMLƏR ↗</a>
+        <a href="ksqler.html" class="schedule-btn">KSQ VAXTLARI ↗</a>
+    </div>
+
+</main>
+
+</body>
+</html>
