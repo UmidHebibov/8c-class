@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8C — PDF Kitabxanası</title>
+  <script>
+    (function () {
+      var theme = "christmas";
+      try {
+        var saved = localStorage.getItem("8c-theme");
+        if (saved !== null) theme = saved;
+      } catch (e) {}
+      document.documentElement.classList.toggle("christmas", theme === "christmas");
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 88px 18px 38px;
+      background: #07090f;
+      color: #eaf0ff;
+      font-family: Arial, Helvetica, sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    .page { width: min(900px, 100%); margin: 0 auto; }
+    .top-link {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 10px 14px;
+      color: #a9bff0;
+      border: 1px solid #263653;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .top-link:hover { background: #568cff; color: #07090f; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #8293b4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 46px);
+      letter-spacing: -1.5px;
+    }
+    h1 span { color: #568cff; }
+    .intro {
+      max-width: 650px;
+      margin: 12px 0 22px;
+      color: #91a0bd;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .search-wrap { margin-bottom: 18px; }
+    .search {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 15px;
+      border: 1px solid #304362;
+      border-radius: 10px;
+      outline: none;
+      background: #0d1525;
+      color: #f3f6ff;
+      font-size: 14px;
+    }
+    .search:focus { border-color: #568cff; box-shadow: 0 0 0 3px #568cff22; }
+    .subject-list { display: grid; gap: 10px; }
+    details.subject {
+      overflow: hidden;
+      border: 1px solid #263653;
+      border-radius: 12px;
+      background: #0d1525;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    details.subject[open] { border-color: #568cff; }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 18px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: #7fa5ff;
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 400;
+    }
+    details[open] summary::after { content: "−"; }
+    .subject-name { display: flex; align-items: center; gap: 12px; }
+    .pdf-icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid #304362;
+      border-radius: 7px;
+      background: #111e33;
+      color: #8fb1ff;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+    .subject-content {
+      padding: 0 18px 17px 64px;
+      color: #8e9db7;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .empty {
+      padding: 12px 14px;
+      border: 1px dashed #304362;
+      border-radius: 8px;
+      background: #0a1220;
+    }
+    .empty strong { display: block; margin-bottom: 3px; color: #c2cee4; }
+    .no-results {
+      display: none;
+      padding: 22px;
+      border: 1px dashed #304362;
+      border-radius: 10px;
+      color: #91a0bd;
+      text-align: center;
+    }
+    .theme-switch {
+      position: fixed !important;
+      top: 12px !important;
+      right: 12px !important;
+      left: auto !important;
+      bottom: auto !important;
+      z-index: 10000 !important;
+      margin: 0 !important;
+      max-width: calc(100vw - 24px);
+      padding: 11px 14px;
+      border: 1px solid #568cff;
+      border-radius: 8px;
+      background: rgba(7, 9, 15, .95);
+      color: #a9bff0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      cursor: pointer;
+    }
+    .theme-switch:hover { background: #568cff; color: #07090f; }
+    html.christmas body { background: #06120e; color: #f2fff7; }
+    html.christmas h1 span { color: #42d995; }
+    html.christmas .eyebrow { color: #a7d9bd; }
+    html.christmas .top-link { color: #bce8ce; border-color: #28533f; }
+    html.christmas .top-link:hover { background: #36c98f; color: #06120e; }
+    html.christmas .search { background: #0d1b14; border-color: #28533f; color: #f2fff7; }
+    html.christmas details.subject { background: #0d1b14; border-color: #28533f; }
+    html.christmas details.subject[open] { border-color: #36c98f; }
+    html.christmas summary::after { color: #42d995; }
+    html.christmas .pdf-icon { background: #10291c; border-color: #28533f; color: #80e3a9; }
+    html.christmas .empty { background: #0b2118; border-color: #28533f; }
+    html.christmas .empty strong { color: #d4f0df; }
+    html.christmas .theme-switch { border-color: #36c98f; color: #36c98f; background: rgba(5,18,14,.95); }
+    html.christmas .theme-switch:hover { background: #36c98f; color: #06120e; }
+    @media (max-width: 560px) {
+      body { padding: 78px 12px 28px; }
+      .theme-switch { top: 8px !important; right: 8px !important; padding: 9px 10px; font-size: 9px; }
+      summary { padding: 14px; }
+      .subject-content { padding: 0 14px 14px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="theme-switch" id="theme-switch">ADİ TEMAYA QAYIT</button>
+
+  <main class="page">
+    <a href="index.html" class="top-link">← ANA SƏHİFƏ</a>
+    <header>
+      <p class="eyebrow">WE ARE 8C — PDF MATERİALLARI</p>
+      <h1>PDF <span>KİTABXANASI.</span></h1>
+      <p class="intro">Dərs materialları fənlər üzrə burada toplanacaq. Axtarışdan istifadə et və lazım olan fənni aç. Kitabxanaya yalnız PDF faylları əlavə olunur.</p>
+    </header>
+
+    <div class="search-wrap">
+      <input class="search" id="subject-search" type="search" placeholder="Fənn axtar..." autocomplete="off" aria-label="Fənn axtar">
+    </div>
+
+    <section class="subject-list" id="subject-list" aria-label="Fənlər üzrə PDF bölmələri">
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Azərbaycan dili</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Ədəbiyyat</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Riyaziyyat</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>İngilis dili</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Rus dili</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>İnformatika</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Azərbaycan tarixi</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Ümumi tarix</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Fizika</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Kimya</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Coğrafiya</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Biologiya</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Texnologiya</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Fiziki tərbiyə</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Təsviri incəsənət</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Musiqi</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+    </section>
+    <p class="no-results" id="no-results">Bu ada uyğun fənn tapılmadı.</p>
+  </main>
+
+  <script>
+    (function () {
+      var button = document.getElementById("theme-switch");
+      function syncTheme() {
+        var christmas = document.documentElement.classList.contains("christmas");
+        button.textContent = christmas ? "ADİ TEMAYA QAYIT" : "YENİ İL TEMASINI AKTİV ET";
+      }
+      syncTheme();
+      button.addEventListener("click", function () {
+        var christmas = !document.documentElement.classList.contains("christmas");
+        document.documentElement.classList.toggle("christmas", christmas);
+        try { localStorage.setItem("8c-theme", christmas ? "christmas" : "normal"); } catch (e) {}
+        syncTheme();
+      });
+      window.addEventListener("pageshow", syncTheme);
+      window.addEventListener("storage", function (event) {
+        if (event.key === "8c-theme") {
+          document.documentElement.classList.toggle("christmas", event.newValue === "christmas");
+          syncTheme();
+        }
+      });
+    })();
+
+    (function () {
+      var search = document.getElementById("subject-search");
+      var subjects = Array.prototype.slice.call(document.querySelectorAll(".subject"));
+      var empty = document.getElementById("no-results");
+      search.addEventListener("input", function () {
+        var value = search.value.trim().toLocaleLowerCase("az");
+        var visible = 0;
+        subjects.forEach(function (subject) {
+          var matches = subject.textContent.toLocaleLowerCase("az").indexOf(value) !== -1;
+          subject.hidden = !matches;
+          if (matches) visible++;
+        });
+        empty.style.display = visible ? "none" : "block";
+      });
+    })();
+  </script>
+</body>
+</html>
