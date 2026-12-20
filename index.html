@@ -108,17 +108,21 @@ h1 span {
 }
 
 .theme-button {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10000;
     display: inline-block;
-    margin-top: 24px;
-    padding: 13px 20px;
+    padding: 12px 18px;
     border: 1px solid #36c98f;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #36c98f;
-    background: transparent;
+    background: rgba(5, 18, 14, .92);
     font-size: 11px;
-    letter-spacing: 2px;
+    font-weight: 700;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: .25s ease;
+    transition: .2s ease;
 }
 
 .theme-button:hover {
@@ -196,8 +200,9 @@ body:has(#theme-toggle:checked) .christmas-decoration {
 }
 
 body:has(#theme-toggle:checked) .theme-button {
-    background: #36c98f;
-    color: #06120e;
+    color: #36c98f;
+    border-color: #36c98f;
+    background: rgba(5, 18, 14, .92);
 }
 
 @keyframes snowfall {
@@ -293,6 +298,9 @@ html:not(.christmas) .schedule-card .end-cell { color: #00e5ff !important; text-
 html:not(.christmas) .schedule-card + .back { border-color: #00d9ff !important; }
 html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !important; color: #050a14 !important; }
 
+@media (max-width: 600px) {
+  .theme-button { top: 10px; right: 10px; padding: 10px 12px; font-size: 10px; }
+}
 </style>
 <script>
 (function () {
