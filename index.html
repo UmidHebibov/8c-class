@@ -74,6 +74,62 @@ h1 span {
     transition: background .3s ease;
 }
 
+
+/* Yeni ilə geri sayım */
+.countdown {
+    margin: 0 auto 30px;
+    padding: 16px 20px;
+    max-width: 430px;
+    border: 1px solid rgba(54, 201, 143, .35);
+    border-radius: 10px;
+    background: rgba(10, 30, 22, .48);
+}
+.countdown-title {
+    margin-bottom: 12px;
+    color: #a7d9bd;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.countdown-values {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+.countdown-unit { min-width: 48px; }
+.countdown-number {
+    display: block;
+    color: #36c98f;
+    font-size: 27px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+    display: block;
+    margin-top: 3px;
+    color: #a7d9bd;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+.countdown-finished {
+    color: #36c98f;
+    font-size: 20px;
+    font-weight: 700;
+}
+html:not(.christmas) .countdown {
+    border-color: rgba(86, 140, 255, .35);
+    background: rgba(17, 27, 48, .55);
+}
+html:not(.christmas) .countdown-title,
+html:not(.christmas) .countdown-label { color: #8293b4; }
+html:not(.christmas) .countdown-number,
+html:not(.christmas) .countdown-finished { color: #568cff; }
+@media(max-width:600px) {
+    .countdown { margin-bottom: 24px; padding: 14px 12px; }
+    .countdown-values { gap: 12px; }
+    .countdown-number { font-size: 23px; }
+    .countdown-unit { min-width: 42px; }
+}
+
 .buttons {
     display: flex;
     justify-content: center;
@@ -361,6 +417,16 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
 
     <div class="line"></div>
 
+    <section class="countdown" aria-label="Yeni ilə geri sayım">
+        <div class="countdown-title">YENİ İLƏ QALAN MÜDDƏT</div>
+        <div class="countdown-values" id="new-year-countdown">
+            <div class="countdown-unit"><span class="countdown-number" id="ny-days">00</span><span class="countdown-label">GÜN</span></div>
+            <div class="countdown-unit"><span class="countdown-number" id="ny-hours">00</span><span class="countdown-label">SAAT</span></div>
+            <div class="countdown-unit"><span class="countdown-number" id="ny-minutes">00</span><span class="countdown-label">DƏQİQƏ</span></div>
+            <div class="countdown-unit"><span class="countdown-number" id="ny-seconds">00</span><span class="countdown-label">SANİYƏ</span></div>
+        </div>
+    </section>
+
     <div class="buttons">
         <a href="dersler.html" class="schedule-btn">DƏRS CƏDVƏLİ ↗</a>
         <a href="hours.html" class="schedule-btn">DƏRS SAATLARI ↗</a>
@@ -402,5 +468,38 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
   });
 })();
 </script>
+
+<script>
+(function () {
+  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  var ids = {
+    days: document.getElementById("ny-days"),
+    hours: document.getElementById("ny-hours"),
+    minutes: document.getElementById("ny-minutes"),
+    seconds: document.getElementById("ny-seconds")
+  };
+  var container = document.getElementById("new-year-countdown");
+  if (!container || !ids.days || !ids.hours || !ids.minutes || !ids.seconds) return;
+  function updateCountdown() {
+    var remaining = Math.max(0, target - Date.now());
+    if (remaining === 0) {
+      container.innerHTML = '<div class="countdown-finished">🎉 Yeni iliniz mübarək!</div>';
+      clearInterval(timer);
+      return;
+    }
+    var days = Math.floor(remaining / 86400000);
+    var hours = Math.floor((remaining % 86400000) / 3600000);
+    var minutes = Math.floor((remaining % 3600000) / 60000);
+    var seconds = Math.floor((remaining % 60000) / 1000);
+    ids.days.textContent = String(days).padStart(2, "0");
+    ids.hours.textContent = String(hours).padStart(2, "0");
+    ids.minutes.textContent = String(minutes).padStart(2, "0");
+    ids.seconds.textContent = String(seconds).padStart(2, "0");
+  }
+  updateCountdown();
+  var timer = setInterval(updateCountdown, 1000);
+})();
+</script>
+
 </body>
 </html>
