@@ -251,18 +251,23 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
 
 /* Tema dəyişdiricisi */
 .theme-switch {
-  display: inline-block;
-  margin: 22px 8px 0;
-  padding: 13px 20px;
-  border: 1px solid #36c98f;
-  border-radius: 6px;
-  color: #36c98f;
-  background: transparent;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  transition: .25s ease;
-}
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10000;
+      display: block;
+      margin: 0;
+      padding: 12px 18px;
+      border: 1px solid #36c98f;
+      border-radius: 8px;
+      color: #36c98f;
+      background: rgba(5, 18, 14, .92);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
 .theme-switch:hover {
   background: #36c98f;
   color: #06120e;
@@ -275,6 +280,10 @@ html:not(.christmas) .theme-switch:hover {
   background: #568cff;
   color: #07090f;
 }
+
+/* Keep the theme control fixed in the top-right corner on every page. */
+.theme-switch { position: fixed !important; top: 18px !important; right: 18px !important; left: auto !important; bottom: auto !important; z-index: 10000 !important; margin: 0 !important; }
+@media (max-width: 600px) { .theme-switch { top: 10px !important; right: 10px !important; padding: 10px 12px !important; font-size: 10px !important; } }
 </style>
 <script>
 (function () {
