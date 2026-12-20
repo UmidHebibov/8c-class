@@ -133,70 +133,44 @@ html:not(.christmas) .countdown-finished { color: #568cff; }
 
 /* Ana səhifədə motivasiya sitatı */
 .quote-card {
-    width: min(100%, 500px);
-    margin: 0 auto 28px;
-    padding: 18px 20px;
+    width: min(100%, 420px);
+    margin: 0 auto 18px;
+    padding: 11px 15px;
     border: 1px solid rgba(86,140,255,.3);
     border-radius: 10px;
     background: rgba(12,22,42,.62);
 }
 .quote-heading {
-    margin-bottom: 12px;
+    margin-bottom: 6px;
     color: #8293b4;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
 }
 .quote-text {
-    min-height: 48px;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #eaf0ff;
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.4;
     font-weight: 600;
 }
-.quote-controls { margin-top: 14px; }
-.quote-next {
-    border: 1px solid #568cff;
-    border-radius: 6px;
-    padding: 9px 14px;
-    color: white;
-    background: #101a2d;
-    font-size: 11px;
-    cursor: pointer;
-    transition: .2s ease;
-}
-.quote-next:hover { background: #568cff; }
 body:has(#theme-toggle:checked) .quote-card {
     border-color: rgba(54,201,143,.35);
     background: rgba(8,32,22,.58);
 }
 body:has(#theme-toggle:checked) .quote-heading { color: #a7d9bd; }
 body:has(#theme-toggle:checked) .quote-text { color: #effff5; }
-body:has(#theme-toggle:checked) .quote-next {
-    border-color: #36c98f;
-    background: #0b2419;
-}
-body:has(#theme-toggle:checked) .quote-next:hover {
-    background: #36c98f;
-    color: #06120e;
-}
 html:not(.christmas) .quote-card {
     border-color: rgba(86,140,255,.3) !important;
     background: rgba(12,22,42,.62) !important;
 }
 html:not(.christmas) .quote-heading { color: #8293b4 !important; }
 html:not(.christmas) .quote-text { color: #eaf0ff !important; }
-html:not(.christmas) .quote-next {
-    border-color: #568cff !important;
-    background: #101a2d !important;
-    color: white !important;
-}
-html:not(.christmas) .quote-next:hover { background: #568cff !important; }
 @media(max-width:600px) {
-    .quote-card { padding: 16px 13px; margin-bottom: 23px; }
-    .quote-text { font-size: 14px; }
+    .quote-card { padding: 10px 12px; margin-bottom: 16px; }
+    .quote-text { font-size: 12px; }
 }
 
 .buttons {
@@ -499,9 +473,6 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
     <section class="quote-card" aria-label="Günün motivasiya sitatı">
         <div class="quote-heading">GÜNÜN MOTİVASİYA SİTATI</div>
         <div class="quote-text" id="quote-text">Kiçik addımlar da səni irəli aparır.</div>
-        <div class="quote-controls">
-            <button class="quote-next" id="quote-next" type="button">Başqa sitat ↻</button>
-        </div>
     </section>
 
     <div class="buttons">
@@ -645,22 +616,16 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
     "İnanmaq başlanğıcdır, çalışmaq isə yoldur."
   ];
   var text = document.getElementById("quote-text");
-  var button = document.getElementById("quote-next");
-  if (!text || !button) return;
-  var day = Math.floor(Date.now() / 86400000);
-  var current = day % quotes.length;
-  function showQuote(index) {
-    current = index;
-    text.textContent = "“" + quotes[current] + "”";
-  }
-  showQuote(current);
-  button.addEventListener("click", function () {
-    var next = current;
-    if (quotes.length > 1) {
-      while (next === current) next = Math.floor(Math.random() * quotes.length);
+  if (!text) return;
+  var current = Math.floor(Math.random() * quotes.length);
+  try {
+    var previous = Number(sessionStorage.getItem("8c-last-quote"));
+    if (quotes.length > 1 && Number.isInteger(previous) && previous >= 0 && previous < quotes.length) {
+      while (current === previous) current = Math.floor(Math.random() * quotes.length);
     }
-    showQuote(next);
-  });
+    sessionStorage.setItem("8c-last-quote", String(current));
+  } catch (e) {}
+  text.textContent = "“" + quotes[current] + "”";
 })();
 </script>
 
