@@ -214,15 +214,17 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
 
 /* Tema dəyişdiricisi */
 .theme-switch {
-  display: inline-block;
-  margin: 22px 8px 0;
+  display: block;
+  width: fit-content;
+  margin: 20px auto;
   padding: 13px 20px;
   border: 1px solid #36c98f;
-  border-radius: 6px;
+  border-radius: 8px;
   color: #36c98f;
   background: transparent;
   font-size: 11px;
-  letter-spacing: 1.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: .25s ease;
 }
@@ -265,11 +267,12 @@ html:not(.christmas) .theme-switch:hover {
 <h1>DƏRS <span>CƏDVƏLİ.</span></h1>
 <p>WE ARE 8C — OUR WEEKLY SCHEDULE</p>
 
+<button type="button" class="theme-switch" id="theme-switch">✨ ADİ TEMAYA QAYIT</button>
+
 <div class="image-container">
     <img src="dersler.jpeg" alt="8C sinfinin dərs cədvəli">
 </div>
 
-<button type="button" class="theme-switch" id="theme-switch">✨ ADİ TEMAYA QAYIT</button>
 <a href="index.html" class="back">← ANA SƏHİFƏ</a>
 
 
