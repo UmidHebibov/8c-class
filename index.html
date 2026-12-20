@@ -302,25 +302,26 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
   .theme-button { top: 10px; right: 10px; padding: 10px 12px; font-size: 10px; }
 }
 
-/* Tema düyməsi: bütün ekranlarda sağ yuxarıda */
+/* Tema düyməsi ekranın kənarına sabitlənir; content animasiyasından asılı deyil. */
 .theme-button {
   position: fixed !important;
-  top: 18px !important;
-  right: 18px !important;
+  top: 12px !important;
+  right: 12px !important;
   left: auto !important;
   bottom: auto !important;
   z-index: 10000 !important;
   margin: 0 !important;
-  max-width: calc(100vw - 36px);
+  max-width: calc(100vw - 24px);
   box-sizing: border-box;
 }
 @media (max-width: 600px) {
   .theme-button {
-    top: 10px !important;
-    right: 10px !important;
-    padding: 10px 12px !important;
-    font-size: 10px !important;
-    max-width: calc(100vw - 20px);
+    top: 8px !important;
+    right: 8px !important;
+    padding: 9px 10px !important;
+    font-size: 9px !important;
+    letter-spacing: .5px !important;
+    max-width: calc(100vw - 16px);
   }
 }
 </style>
@@ -367,10 +368,11 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
         <a href="ksqler.html" class="schedule-btn">KSQ VAXTLARI ↗</a>
     </div>
 
-    <input type="checkbox" id="theme-toggle" checked>
-    <label for="theme-toggle" class="theme-button">✨ ADİ TEMAYA QAYIT</label>
-
 </main>
+
+<!-- Tema düyməsi main.content-dən kənardadır ki, animasiya onu mərkəzə çəkməsin. -->
+<input type="checkbox" id="theme-toggle" checked>
+<label for="theme-toggle" class="theme-button">✨ ADİ TEMAYA QAYIT</label>
 
 <script>
 (function () {
