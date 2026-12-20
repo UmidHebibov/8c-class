@@ -130,6 +130,75 @@ html:not(.christmas) .countdown-finished { color: #568cff; }
     .countdown-unit { min-width: 42px; }
 }
 
+
+/* Ana səhifədə motivasiya sitatı */
+.quote-card {
+    width: min(100%, 500px);
+    margin: 0 auto 28px;
+    padding: 18px 20px;
+    border: 1px solid rgba(86,140,255,.3);
+    border-radius: 10px;
+    background: rgba(12,22,42,.62);
+}
+.quote-heading {
+    margin-bottom: 12px;
+    color: #8293b4;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.quote-text {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eaf0ff;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 600;
+}
+.quote-controls { margin-top: 14px; }
+.quote-next {
+    border: 1px solid #568cff;
+    border-radius: 6px;
+    padding: 9px 14px;
+    color: white;
+    background: #101a2d;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.quote-next:hover { background: #568cff; }
+body:has(#theme-toggle:checked) .quote-card {
+    border-color: rgba(54,201,143,.35);
+    background: rgba(8,32,22,.58);
+}
+body:has(#theme-toggle:checked) .quote-heading { color: #a7d9bd; }
+body:has(#theme-toggle:checked) .quote-text { color: #effff5; }
+body:has(#theme-toggle:checked) .quote-next {
+    border-color: #36c98f;
+    background: #0b2419;
+}
+body:has(#theme-toggle:checked) .quote-next:hover {
+    background: #36c98f;
+    color: #06120e;
+}
+html:not(.christmas) .quote-card {
+    border-color: rgba(86,140,255,.3) !important;
+    background: rgba(12,22,42,.62) !important;
+}
+html:not(.christmas) .quote-heading { color: #8293b4 !important; }
+html:not(.christmas) .quote-text { color: #eaf0ff !important; }
+html:not(.christmas) .quote-next {
+    border-color: #568cff !important;
+    background: #101a2d !important;
+    color: white !important;
+}
+html:not(.christmas) .quote-next:hover { background: #568cff !important; }
+@media(max-width:600px) {
+    .quote-card { padding: 16px 13px; margin-bottom: 23px; }
+    .quote-text { font-size: 14px; }
+}
+
 .buttons {
     display: flex;
     justify-content: center;
@@ -427,6 +496,14 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
         </div>
     </section>
 
+    <section class="quote-card" aria-label="Günün motivasiya sitatı">
+        <div class="quote-heading">GÜNÜN MOTİVASİYA SİTATI</div>
+        <div class="quote-text" id="quote-text">Kiçik addımlar da səni irəli aparır.</div>
+        <div class="quote-controls">
+            <button class="quote-next" id="quote-next" type="button">Başqa sitat ↻</button>
+        </div>
+    </section>
+
     <div class="buttons">
         <a href="dersler.html" class="schedule-btn">DƏRS CƏDVƏLİ ↗</a>
         <a href="hours.html" class="schedule-btn">DƏRS SAATLARI ↗</a>
@@ -498,6 +575,92 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
   }
   updateCountdown();
   var timer = setInterval(updateCountdown, 1000);
+})();
+</script>
+
+
+<script>
+(function () {
+  var quotes = [
+    "Kiçik addımlar da səni irəli aparır.",
+    "Başlamaq üçün mükəmməl vaxt gözləmə; başlamaqla başla.",
+    "Hər gün dünənkindən bir az daha yaxşı olmağa çalış.",
+    "Çətinliklər səni dayandırmaq üçün yox, gücləndirmək üçün fürsətdir.",
+    "Uğur bir gündə deyil, hər gün atılan addımlarla qurulur.",
+    "Öz yolunu başqalarının sürəti ilə ölçmə.",
+    "Bacarmadığın şey hələ öyrənmədiyin şeydir.",
+    "Davam etmək bəzən ən böyük qələbədir.",
+    "Məqsədin varsa, ona doğru bir addım at.",
+    "Səhvlər məğlubiyyət deyil, öyrənmək fürsətidir.",
+    "İstedad başlanğıcdır, zəhmət isə inkişafdır.",
+    "Bu gün etdiyin zəhmət sabah sənə kömək edəcək.",
+    "Özünə inan, amma çalışmağı da unutma.",
+    "Hər böyük nəticə kiçik bir başlanğıcdan yaranır.",
+    "Yıxılmaq problem deyil, yenidən qalxmamaq problemdir.",
+    "Səbr və zəhmət birlikdə güclüdür.",
+    "Heç kim bir gündə hər şeyi öyrənməyib.",
+    "İrəliləyiş yavaş olsa da, dayanmadıqca davam edir.",
+    "Rəqabətin ən yaxşısı dünənki özünlədir.",
+    "Hədəfinə çatmaq üçün hər gün bir səbəb tap.",
+    "Böyük xəyallar kiçik addımlarla gerçəkləşir.",
+    "Çətin olanı seçmək həmişə asan deyil, amma inkişaf etdirir.",
+    "Öz potensialını kəşf etməkdən qorxma.",
+    "Nəticəni dəyişmək istəyirsənsə, vərdişlərini dəyiş.",
+    "Bu gün öyrəndiyin bir şey sabah fərq yarada bilər.",
+    "Ən çətin addım çox vaxt ilk addımdır.",
+    "İntizam motivasiya az olanda da davam etməyə kömək edir.",
+    "Özünə verdiyin sözü tut.",
+    "Hər məşq, hər dərs, hər cəhd səni inkişaf etdirir.",
+    "Uğursuzluq son deyil, yenidən cəhd etmək üçün təcrübədir.",
+    "Bəhanə axtarma, həll yolu axtar.",
+    "Bəzən irəli getmək üçün sadəcə başlamalısan.",
+    "Sən düşündüyündən daha çox şey öyrənə bilərsən.",
+    "Məqsəd böyükdürsə, səbr də böyük olmalıdır.",
+    "Bu günün zəhməti gələcəyin gücüdür.",
+    "Özünü başqası ilə yox, əvvəlki halınla müqayisə et.",
+    "Hər gün yeni fürsətdir.",
+    "Çalışdıqca çətin görünən şeylər asanlaşır.",
+    "Əzmli ol, amma istirahətin də vacib olduğunu unutma.",
+    "Uğur təsadüfdən çox hazırlığın nəticəsidir.",
+    "Bir addım belə heç nə etməməkdən yaxşıdır.",
+    "Öyrənmək üçün səhv etməkdən çəkinmə.",
+    "Ən yaxşı nəticə davamlı zəhmətdən gəlir.",
+    "İstədiyin yerə çatmaq üçün özünə vaxt ver.",
+    "Çətin günlər də keçəcək; sən isə təcrübə qazanacaqsan.",
+    "İşini kiçik hissələrə böl və birindən başla.",
+    "Öz inkişafına etdiyin yatırım heç vaxt boşa getməz.",
+    "Hər dəfə yenidən cəhd edəndə daha təcrübəli olursan.",
+    "Güclü olmaq heç vaxt yorulmamaq deyil, lazım olanda davam etməkdir.",
+    "Xəyal qur, planla və hərəkətə keç.",
+    "Bugünkü kiçik irəliləyiş sabah böyük fərq yarada bilər.",
+    "Özünə şans vermədən bacarıb-bacarmayacağını bilməyəcəksən.",
+    "Məqsəd səni istiqamətləndirir, zəhmət irəli aparır.",
+    "Heç bir zəhmət öyrətdiklərini səndən ala bilməz.",
+    "Hər şey birdən alınmaya bilər; addım-addım davam et.",
+    "İnkişaf rahatlıq zonasından kənarda başlayır.",
+    "Başqalarının fikri yox, öz səylərin səni müəyyən etsin.",
+    "Bu gün dünəndən daha yaxşı seçim edə bilərsən.",
+    "Əzmli insan yolunu dəyişə bilər, məqsədindən vaz keçməz.",
+    "Ən böyük rəqibin öz bəhanələrindir.",
+    "İnanmaq başlanğıcdır, çalışmaq isə yoldur."
+  ];
+  var text = document.getElementById("quote-text");
+  var button = document.getElementById("quote-next");
+  if (!text || !button) return;
+  var day = Math.floor(Date.now() / 86400000);
+  var current = day % quotes.length;
+  function showQuote(index) {
+    current = index;
+    text.textContent = "“" + quotes[current] + "”";
+  }
+  showQuote(current);
+  button.addEventListener("click", function () {
+    var next = current;
+    if (quotes.length > 1) {
+      while (next === current) next = Math.floor(Math.random() * quotes.length);
+    }
+    showQuote(next);
+  });
 })();
 </script>
 
