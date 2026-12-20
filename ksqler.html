@@ -220,13 +220,19 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
 </style>
 <script>
 (function () {
-  try {
-    var savedTheme = localStorage.getItem("8c-theme");
-    if (savedTheme === null) savedTheme = "christmas";
-    document.documentElement.classList.toggle("christmas", savedTheme === "christmas");
-  } catch (e) {
-    document.documentElement.classList.add("christmas");
+  function syncTheme() {
+    var theme = "christmas";
+    try {
+      var saved = localStorage.getItem("8c-theme");
+      if (saved !== null) theme = saved;
+    } catch (e) {}
+    document.documentElement.classList.toggle("christmas", theme === "christmas");
   }
+  syncTheme();
+  window.addEventListener("pageshow", syncTheme);
+  window.addEventListener("storage", function (event) {
+    if (event.key === "8c-theme") syncTheme();
+  });
 })();
 </script>
 </head>
