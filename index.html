@@ -301,6 +301,28 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
 @media (max-width: 600px) {
   .theme-button { top: 10px; right: 10px; padding: 10px 12px; font-size: 10px; }
 }
+
+/* Tema düyməsi: bütün ekranlarda sağ yuxarıda */
+.theme-button {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 10000 !important;
+  margin: 0 !important;
+  max-width: calc(100vw - 36px);
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .theme-button {
+    top: 10px !important;
+    right: 10px !important;
+    padding: 10px 12px !important;
+    font-size: 10px !important;
+    max-width: calc(100vw - 20px);
+  }
+}
 </style>
 <script>
 (function () {
