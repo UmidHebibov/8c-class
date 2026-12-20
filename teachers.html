@@ -248,6 +248,33 @@ html:not(.christmas) .schedule-card .end-cell { color: #00e5ff !important; text-
 html:not(.christmas) .schedule-card + .back { border-color: #00d9ff !important; }
 html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !important; color: #050a14 !important; }
 
+
+/* Tema dəyişdiricisi */
+.theme-switch {
+  display: inline-block;
+  margin: 22px 8px 0;
+  padding: 13px 20px;
+  border: 1px solid #36c98f;
+  border-radius: 6px;
+  color: #36c98f;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.theme-switch:hover {
+  background: #36c98f;
+  color: #06120e;
+}
+html:not(.christmas) .theme-switch {
+  border-color: #568cff;
+  color: #a9bff0;
+}
+html:not(.christmas) .theme-switch:hover {
+  background: #568cff;
+  color: #07090f;
+}
 </style>
 <script>
 (function () {
@@ -372,9 +399,37 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
 
     </div>
 
-    <a href="index.html" class="back">← ANA SƏHİFƏ</a>
+    <button type="button" class="theme-switch" id="theme-switch">✨ ADİ TEMAYA QAYIT</button>
+<a href="index.html" class="back">← ANA SƏHİFƏ</a>
 
 </div>
+
+
+<script>
+(function () {
+  var button = document.getElementById("theme-switch");
+  function syncTheme() {
+    var isChristmas = document.documentElement.classList.contains("christmas");
+    if (button) button.textContent = isChristmas
+      ? "✨ ADİ TEMAYA QAYIT"
+      : "🎄 YENİ İL TEMASINI AKTİV ET";
+  }
+  syncTheme();
+  if (button) button.addEventListener("click", function () {
+    var isChristmas = !document.documentElement.classList.contains("christmas");
+    document.documentElement.classList.toggle("christmas", isChristmas);
+    try { localStorage.setItem("8c-theme", isChristmas ? "christmas" : "normal"); } catch (e) {}
+    syncTheme();
+  });
+  window.addEventListener("pageshow", syncTheme);
+  window.addEventListener("storage", function (event) {
+    if (event.key === "8c-theme") {
+      document.documentElement.classList.toggle("christmas", event.newValue === "christmas");
+      syncTheme();
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
