@@ -284,6 +284,28 @@ html:not(.christmas) .theme-switch:hover {
 /* Keep the theme control fixed in the top-right corner on every page. */
 .theme-switch { position: fixed !important; top: 18px !important; right: 18px !important; left: auto !important; bottom: auto !important; z-index: 10000 !important; margin: 0 !important; }
 @media (max-width: 600px) { .theme-switch { top: 10px !important; right: 10px !important; padding: 10px 12px !important; font-size: 10px !important; } }
+
+/* Tema düyməsi: bütün ekranlarda sağ yuxarıda */
+.theme-switch {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 10000 !important;
+  margin: 0 !important;
+  max-width: calc(100vw - 36px);
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .theme-switch {
+    top: 10px !important;
+    right: 10px !important;
+    padding: 10px 12px !important;
+    font-size: 10px !important;
+    max-width: calc(100vw - 20px);
+  }
+}
 </style>
 <script>
 (function () {
