@@ -263,6 +263,25 @@ html:not(.christmas) .schedule-card .end-cell { color: #568cff !important; text-
 html:not(.christmas) .schedule-card + .back { border-color: #568cff !important; }
 html:not(.christmas) .schedule-card + .back:hover { background: #568cff !important; color: #07090f !important; }
 
+
+    .theme-switch {
+      display: block;
+      margin: 22px auto 12px;
+      padding: 12px 20px;
+      border: 1px solid #16a34a;
+      border-radius: 12px;
+      background: rgba(22,163,74,.12);
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .theme-switch:hover { transform: translateY(-2px); }
+    html:not(.christmas) .theme-switch {
+      border-color: #568cff;
+      background: rgba(86,140,255,.12);
+    }
 </style>
 <script>
 (function () {
@@ -347,7 +366,36 @@ html:not(.christmas) .schedule-card + .back:hover { background: #568cff !importa
     </table>
   </div>
 
+  <button type="button" class="theme-switch" id="theme-switch">✨ ADİ TEMAYA QAYIT</button>
+
   <a href="index.html" class="back">← ANA SƏHİFƏ</a>
+
+
+<script>
+(function () {
+  var button = document.getElementById("theme-switch");
+  function syncTheme() {
+    var isChristmas = document.documentElement.classList.contains("christmas");
+    if (button) button.textContent = isChristmas
+      ? "✨ ADİ TEMAYA QAYIT"
+      : "🎄 YENİ İL TEMASINI AKTİV ET";
+  }
+  syncTheme();
+  if (button) button.addEventListener("click", function () {
+    var isChristmas = !document.documentElement.classList.contains("christmas");
+    document.documentElement.classList.toggle("christmas", isChristmas);
+    try { localStorage.setItem("8c-theme", isChristmas ? "christmas" : "normal"); } catch (e) {}
+    syncTheme();
+  });
+  window.addEventListener("pageshow", syncTheme);
+  window.addEventListener("storage", function (event) {
+    if (event.key === "8c-theme") {
+      document.documentElement.classList.toggle("christmas", event.newValue === "christmas");
+      syncTheme();
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
