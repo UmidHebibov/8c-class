@@ -341,11 +341,21 @@ html:not(.christmas) .schedule-card + .back:hover { background: #00d9ff !importa
   var toggle = document.getElementById("theme-toggle");
   if (!toggle) return;
   var isChristmas = document.documentElement.classList.contains("christmas");
-  toggle.checked = isChristmas;
+  var label = document.querySelector('label[for="theme-toggle"]');
+  function applyTheme(isNewYear) {
+    toggle.checked = isNewYear;
+    document.documentElement.classList.toggle("christmas", isNewYear);
+    if (label) {
+      label.textContent = isNewYear
+        ? "✨ ADİ TEMAYA QAYIT"
+        : "🎄 YENİ İL TEMASINI AKTİV ET";
+    }
+  }
+  applyTheme(isChristmas);
   toggle.addEventListener("change", function () {
-    var theme = toggle.checked ? "christmas" : "normal";
-    try { localStorage.setItem("8c-theme", theme); } catch (e) {}
-    document.documentElement.classList.toggle("christmas", toggle.checked);
+    var isNewYear = toggle.checked;
+    try { localStorage.setItem("8c-theme", isNewYear ? "christmas" : "normal"); } catch (e) {}
+    applyTheme(isNewYear);
   });
 })();
 </script>
