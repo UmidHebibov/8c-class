@@ -127,6 +127,34 @@
       background: #0a1220;
     }
     .empty strong { display: block; margin-bottom: 3px; color: #c2cee4; }
+    .pdf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid #263653;
+      border-radius: 9px;
+      background: #0a1220;
+    }
+    .pdf-item strong { display: block; color: #dce5f7; font-size: 13px; }
+    .pdf-item small { display: block; margin-top: 4px; color: #8293b4; font-size: 11px; }
+    .pdf-item a {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      border: 1px solid #568cff;
+      border-radius: 7px;
+      color: #b9ccf5;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pdf-item a:hover { background: #568cff; color: #07090f; }
+    html.christmas .pdf-item { background: #0b2118; border-color: #28533f; }
+    html.christmas .pdf-item strong { color: #e3ffec; }
+    html.christmas .pdf-item a { border-color: #36c98f; color: #bce8ce; }
+    html.christmas .pdf-item a:hover { background: #36c98f; color: #06120e; }
     .no-results {
       display: none;
       padding: 22px;
@@ -193,7 +221,7 @@
     </div>
 
     <section class="subject-list" id="subject-list" aria-label="Fənlər üzrə PDF bölmələri">
-      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Azərbaycan dili</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
+      <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Azərbaycan dili</span></summary><div class="subject-content"><div class="pdf-item"><div><strong>Azərbaycan dili — 8-ci sinif dərsliyi</strong><small>Mənbə: TRİMS · PDF</small></div><a href="https://trims.edu.az/noduploads/book/quot-azarbaycan-dili-quot-tadris-dili-fanni-uzra-8-ci-sinif-ucun-darslik-1692871106-160.pdf" target="_blank" rel="noopener">PDF-i aç ↗</a></div></div></details>
       <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Ədəbiyyat</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
       <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>Riyaziyyat</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
       <details class="subject"><summary><span class="subject-name"><span class="pdf-icon">PDF</span>İngilis dili</span></summary><div class="subject-content"><div class="empty"><strong>Hələ PDF əlavə edilməyib.</strong>Bu fənnin PDF-ləri əlavə olunanda burada görünəcək.</div></div></details>
