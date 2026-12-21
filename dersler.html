@@ -287,6 +287,37 @@ html:not(.christmas) .theme-switch:hover {
   });
 })();
 </script>
+
+<style id="site-wide-search-style">
+.site-search-trigger{position:fixed;top:12px;left:12px;z-index:10001;padding:11px 15px;border:1px solid #568cff;border-radius:9px;background:rgba(7,9,15,.94);color:#b9ccf5;font:700 11px Arial,sans-serif;letter-spacing:.6px;cursor:pointer;box-shadow:0 5px 20px #0002;transition:background .2s,border-color .2s}
+.site-search-trigger:hover{background:#568cff;color:#07090f}
+html.christmas .site-search-trigger{border-color:#36c98f;color:#bce8ce;background:rgba(5,18,14,.95)}
+html.christmas .site-search-trigger:hover{background:#36c98f;color:#06120e}
+.site-search-overlay{position:fixed;inset:0;z-index:10002;display:flex;align-items:flex-start;justify-content:center;padding: min(16vh,110px) 14px 24px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.site-search-overlay[hidden]{display:none!important}
+.site-search-panel{width:min(620px,100%);max-height:min(72vh,650px);overflow:auto;border:1px solid #304362;border-radius:15px;background:#0c1423;color:#eaf0ff;box-shadow:0 24px 80px #0008}
+.site-search-top{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid #263653}
+.site-search-input{width:100%;min-width:0;padding:13px 14px;border:1px solid #304362;border-radius:9px;outline:none;background:#070d18;color:#fff;font:15px Arial,sans-serif}
+.site-search-input:focus{border-color:#568cff;box-shadow:0 0 0 3px #568cff22}
+.site-search-close{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:8px;background:#17243a;color:#b9c9e5;font-size:22px;cursor:pointer}
+.site-search-hint{padding:11px 17px 4px;color:#8293b4;font:11px Arial,sans-serif}
+.site-search-results{display:grid;gap:6px;padding:10px}
+.site-search-result{display:block;padding:12px 13px;border:1px solid transparent;border-radius:9px;color:inherit;text-decoration:none;transition:background .15s,border-color .15s}
+.site-search-result:hover,.site-search-result:focus{outline:none;border-color:#38517a;background:#14223a}
+.site-search-result strong{display:block;margin-bottom:4px;color:#eaf0ff;font-size:13px}
+.site-search-result span{display:block;color:#91a0bd;font-size:11px;line-height:1.45}
+.site-search-empty{padding:22px 14px;text-align:center;color:#91a0bd;font-size:13px}
+html.christmas .site-search-panel{background:#0c1b14;border-color:#28533f;color:#effff5}
+html.christmas .site-search-top{border-color:#28533f}
+html.christmas .site-search-input{background:#07130d;border-color:#28533f;color:#effff5}
+html.christmas .site-search-input:focus{border-color:#36c98f;box-shadow:0 0 0 3px #36c98f22}
+html.christmas .site-search-close{background:#153021;color:#c9f1d8}
+html.christmas .site-search-hint{color:#a7d9bd}
+html.christmas .site-search-result:hover,html.christmas .site-search-result:focus{border-color:#347454;background:#11291c}
+html.christmas .site-search-result strong{color:#effff5}
+html.christmas .site-search-result span,html.christmas .site-search-empty{color:#a7d9bd}
+@media(max-width:600px){.site-search-trigger{top:8px;left:8px;padding:9px 11px;font-size:10px}.site-search-overlay{padding-top:78px}.site-search-panel{max-height:78vh}.site-search-top{padding:11px}.site-search-input{font-size:14px}}
+</style>
 </head>
 
 <body>
@@ -333,5 +364,117 @@ html:not(.christmas) .theme-switch:hover {
 })();
 </script>
 
+
+<button type="button" class="site-search-trigger" id="site-search-open" aria-label="Saytda axtar">⌕ AXTAR</button>
+<div class="site-search-overlay" id="site-search-overlay" hidden>
+  <section class="site-search-panel" role="dialog" aria-modal="true" aria-label="Saytda axtarış">
+    <div class="site-search-top">
+      <input class="site-search-input" id="site-search-input" type="search" placeholder="Fənn, müəllim və ya bölmə axtar..." autocomplete="off">
+      <button type="button" class="site-search-close" id="site-search-close" aria-label="Bağla">×</button>
+    </div>
+    <p class="site-search-hint">Saytın bütün bölmələrində axtarış · ESC ilə bağla</p>
+    <div class="site-search-results" id="site-search-results">
+      <div class="site-search-empty">Axtarışa başlamaq üçün söz yaz.</div>
+    </div>
+  </section>
+</div>
+<script id="site-wide-search-script">
+(function(){
+  var openButton=document.getElementById("site-search-open");
+  var overlay=document.getElementById("site-search-overlay");
+  var closeButton=document.getElementById("site-search-close");
+  var input=document.getElementById("site-search-input");
+  var results=document.getElementById("site-search-results");
+  if(!openButton||!overlay||!input||!results)return;
+  var entries=[
+    {title:"Dərs cədvəli",desc:"Həftəlik dərslər və fənlərin sırası",url:"dersler.html",terms:"dərs cədvəli schedule həftəlik dərslər"},
+    {title:"Dərs saatları",desc:"Dərslərin başlama, bitmə və tənəffüs vaxtları",url:"hours.html",terms:"dərs saatları zəng vaxtı başlama bitmə tənəffüs"},
+    {title:"Müəllimlər",desc:"8C sinfinin müəllimləri və fənləri",url:"teachers.html",terms:"müəllim müəllimlər ad soyad"},
+    {title:"KSQ vaxtları",desc:"Kiçik summativ qiymətləndirmə cədvəli",url:"ksqler.html",terms:"ksq qiymətləndirmə yoxlama tarix vaxt"},
+    {title:"Yarımil hesablayıcı",desc:"KSQ və BSQ balları ilə nəticəni hesabla",url:"yarimillik.html",terms:"yarımil yarımillik hesablayıcı bal qiymət bsq ksq ortalama"},
+    {title:"PDF kitabxanası",desc:"8-ci sinif dərslikləri və PDF materialları",url:"kitabxana.html",terms:"kitab kitabxana pdf dərslik material"},
+    {title:"Azərbaycan dili",desc:"Azərbaycan dili dərsliyi — PDF",url:"kitabxana.html?search=Azərbaycan+dili",terms:"azərbaycan dili ana dili"},
+    {title:"Ədəbiyyat",desc:"Ədəbiyyat dərsliyi — PDF",url:"kitabxana.html?search=Ədəbiyyat",terms:"ədəbiyyat"},
+    {title:"Riyaziyyat",desc:"Riyaziyyat dərsliyi — PDF",url:"kitabxana.html?search=Riyaziyyat",terms:"riyaziyyat riyazi"},
+    {title:"İngilis dili",desc:"İngilis dili dərsliyi — PDF",url:"kitabxana.html?search=İngilis+dili",terms:"ingilis english"},
+    {title:"Rus dili",desc:"Rus dili dərsliyi — PDF",url:"kitabxana.html?search=Rus+dili",terms:"rus русский"},
+    {title:"İnformatika",desc:"Fənn məlumatları",url:"teachers.html",terms:"informatika kompüter"},
+    {title:"Azərbaycan tarixi",desc:"Azərbaycan tarixi dərsliyi — PDF",url:"kitabxana.html?search=Azərbaycan+tarixi",terms:"azərbaycan tarixi tarix"},
+    {title:"Ümumi tarix",desc:"Ümumi tarix dərsliyi — PDF",url:"kitabxana.html?search=Ümumi+tarix",terms:"ümumi tarix"},
+    {title:"Fizika",desc:"Fizika I və II hissə — PDF",url:"kitabxana.html?search=Fizika",terms:"fizika fiz"},
+    {title:"Kimya",desc:"Kimya I və II hissə — PDF",url:"kitabxana.html?search=Kimya",terms:"kimya"},
+    {title:"Coğrafiya",desc:"Coğrafiya I və II hissə — PDF",url:"kitabxana.html?search=Coğrafiya",terms:"coğrafiya"},
+    {title:"Biologiya",desc:"Biologiya I və II hissə — PDF",url:"kitabxana.html?search=Biologiya",terms:"biologiya"},
+    {title:"Texnologiya",desc:"Texnologiya dərsliyi — PDF",url:"kitabxana.html?search=Texnologiya",terms:"texnologiya"},
+    {title:"Təsviri incəsənət",desc:"Təsviri incəsənət dərsliyi — PDF",url:"kitabxana.html?search=Təsviri+incəsənət",terms:"təsviri incəsənət rəsm"},
+    {title:"Musiqi",desc:"Musiqi dərsliyi — PDF",url:"kitabxana.html?search=Musiqi",terms:"musiqi"}
+  ];
+  function normalize(value){
+    return value.toLocaleLowerCase("az")
+      .replace(/[ə]/g,"e").replace(/[ı]/g,"i").replace(/[ö]/g,"o")
+      .replace(/[ü]/g,"u").replace(/[ş]/g,"s").replace(/[ç]/g,"c")
+      .replace(/[ğ]/g,"g").replace(/[İ]/g,"i").replace(/ə/g,"e")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  }
+  function showResults(){
+    var raw=input.value.trim();
+    var query=normalize(raw);
+    results.textContent="";
+    if(!query){
+      var start=document.createElement("div");
+      start.className="site-search-empty";
+      start.textContent="Axtarışa başlamaq üçün söz yaz.";
+      results.appendChild(start);
+      return;
+    }
+    var words=query.split(/\s+/).filter(Boolean);
+    var matches=entries.map(function(entry){
+      var haystack=normalize(entry.title+" "+entry.desc+" "+entry.terms);
+      var score=words.reduce(function(total,word){return total+(haystack.indexOf(word)!==-1?1:0);},0);
+      return {entry:entry,score:score};
+    }).filter(function(item){return item.score===words.length;})
+      .sort(function(a,b){return b.score-a.score;}).slice(0,9);
+    if(!matches.length){
+      var empty=document.createElement("div");
+      empty.className="site-search-empty";
+      empty.textContent="Heç nə tapılmadı. Başqa söz yoxla.";
+      results.appendChild(empty);
+      return;
+    }
+    matches.forEach(function(item){
+      var link=document.createElement("a");
+      link.className="site-search-result";
+      link.href=item.entry.url;
+      var title=document.createElement("strong");
+      title.textContent=item.entry.title;
+      var desc=document.createElement("span");
+      desc.textContent=item.entry.desc;
+      link.appendChild(title);link.appendChild(desc);results.appendChild(link);
+    });
+  }
+  function openSearch(){
+    overlay.hidden=false;
+    document.body.style.overflow="hidden";
+    input.focus();
+    showResults();
+  }
+  function closeSearch(){
+    overlay.hidden=true;
+    document.body.style.overflow="";
+    openButton.focus();
+  }
+  openButton.addEventListener("click",openSearch);
+  closeButton.addEventListener("click",closeSearch);
+  overlay.addEventListener("click",function(event){if(event.target===overlay)closeSearch();});
+  input.addEventListener("input",showResults);
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&!overlay.hidden){closeSearch();return;}
+    if((event.key==="/"||(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k")&&
+       !overlay.hidden===false&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      event.preventDefault();openSearch();
+    }
+  });
+})();
+</script>
 </body>
 </html>
